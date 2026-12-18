@@ -44,4 +44,5 @@ gateway are free, and the state bucket holds a few kilobytes.
 ## Requirements
 
 - Terraform 1.10 or newer
-- AWS CLI v2, signed in as an admin user (not root)
+- AWS CLI v2, signed in as an admin user (not root) through IAM Identity Center
+- Region: eu-north-1 (Stockholm). Change `region` in the tfvars and `backend.hcl` to use another

@@ -20,9 +20,10 @@ delete everything you made by hand before running Terraform.
 
 ## 2. Build it with Terraform
 
-```sh
-cd infra/main
-cp backend.hcl.example backend.hcl   # set bucket = state_bucket output from Phase 0
+```powershell
+cd infra\main
+Copy-Item backend.hcl.example backend.hcl
+notepad backend.hcl    # set bucket = the state_bucket output from Phase 0
 terraform init -backend-config=backend.hcl
 terraform plan    # expect 12 resources to add
 terraform apply

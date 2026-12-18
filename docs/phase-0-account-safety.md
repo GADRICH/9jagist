@@ -25,24 +25,35 @@ Recommended: **IAM Identity Center** (single sign-on, short-lived credentials).
 3. **Permission sets** → **Create** → predefined **AdministratorAccess**.
 4. **AWS accounts** → select your account → **Assign users** → your user +
    AdministratorAccess.
-5. On your computer:
-   ```sh
-   aws configure sso          # use the "AWS access portal URL" from Identity Center
-   aws sts get-caller-identity --profile <profile-name>
-   export AWS_PROFILE=<profile-name>
+5. On your computer, set up a CLI profile (this project uses `richie-admin`):
+   ```powershell
+   aws configure sso --profile richie-admin   # use the "AWS access portal URL" from Identity Center
    ```
+
+Before any Terraform command, in each new PowerShell window:
+
+```powershell
+aws sso login --profile richie-admin
+$env:AWS_PROFILE = "richie-admin"
+aws sts get-caller-identity       # should show your account ID and the AdministratorAccess role
+```
+
+Terraform reads `AWS_PROFILE`, so the code itself has no profile name in it.
+On macOS or Linux, use `export AWS_PROFILE=richie-admin` instead.
 
 **What you learn:** users, permission sets (policies), and why short-lived
 credentials beat long-lived access keys.
 
 ## 3. Run the bootstrap stack (Terraform)
 
-```sh
-cd infra/bootstrap
-cp terraform.tfvars.example terraform.tfvars   # set alert_email
+```powershell
+cd infra\bootstrap
+Copy-Item terraform.tfvars.example terraform.tfvars
+notepad terraform.tfvars    # set alert_email, then save
 terraform init
-terraform plan        # read it: 1 budget + 1 S3 bucket and its settings
-terraform apply
+terraform plan              # read it: 1 budget + 1 S3 bucket and its settings
+terraform apply             # type "yes" when asked
+terraform output state_bucket
 ```
 
 Then confirm the subscription email AWS Budgets sends you (check spam).
