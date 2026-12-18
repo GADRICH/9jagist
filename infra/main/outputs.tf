@@ -32,3 +32,8 @@ output "web_security_group_id" {
   description = "Phase 3 allows this group into the database."
   value       = aws_security_group.web.id
 }
+
+output "db_endpoint" {
+  description = "Private DNS name of the database (only reachable from the web server)."
+  value       = aws_db_instance.main.address
+}

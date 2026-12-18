@@ -1,0 +1,21 @@
+[Unit]
+Description=9jagist blog (gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=blog
+Group=blog
+EnvironmentFile=/etc/9jagist.env
+WorkingDirectory=/opt/9jagist/src/app
+ExecStart=/opt/9jagist/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - wsgi:app
+Restart=always
+RestartSec=5
+
+# Basic hardening
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

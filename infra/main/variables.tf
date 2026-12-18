@@ -33,3 +33,27 @@ variable "instance_type" {
   type        = string
   default     = "t4g.micro"
 }
+
+variable "db_instance_class" {
+  description = "RDS size. db.t4g.micro is the smallest Graviton class."
+  type        = string
+  default     = "db.t4g.micro"
+}
+
+variable "db_engine_version" {
+  description = "PostgreSQL major version. RDS picks the latest minor version."
+  type        = string
+  default     = "17"
+}
+
+variable "app_repo_url" {
+  description = "Public Git repository the web server clones the app from."
+  type        = string
+  default     = "https://github.com/GADRICH/9jagist.git"
+}
+
+variable "app_git_ref" {
+  description = "Branch or tag of the app to deploy. Use a PR branch to test before merging."
+  type        = string
+  default     = "main"
+}

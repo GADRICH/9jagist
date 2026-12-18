@@ -1,0 +1,12 @@
+#!/bin/bash
+# Run blog management commands as the app user, e.g.:
+#   blog-cli list-posts
+#   blog-cli create-post --title "My post" --file /tmp/post.md
+set -euo pipefail
+set -a
+# shellcheck source=/dev/null
+source /etc/9jagist.env
+set +a
+cd /opt/9jagist/src/app
+# Pass Markdown on stdin (--file -) or as a file the blog user can read.
+exec sudo --preserve-env=AWS_REGION,AWS_DEFAULT_REGION,PARAM_PREFIX -u blog /opt/9jagist/venv/bin/flask --app wsgi "$@"

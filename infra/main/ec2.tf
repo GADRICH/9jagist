@@ -1,4 +1,4 @@
-# Phase 2: the web server.
+# Phase 2-3: the web server.
 #
 # One small EC2 instance in a public subnet. It accepts HTTP/HTTPS from the
 # internet, has NO SSH port and NO key pair: you get a shell through AWS
@@ -10,6 +10,13 @@ resource "aws_security_group" "web" {
   name        = "${var.project}-web"
   description = "Blog web server: HTTP and HTTPS from anywhere, no SSH"
   vpc_id      = aws_vpc.main.id
+
+  # First boot connects to the database, so create it (and the role's access) first.
+  depends_on = [
+    aws_db_instance.main,
+    aws_ssm_parameter.db_password,
+    aws_iam_role_policy.web_read_params,
+  ]
 
   tags = { Name = "${var.project}-web" }
 }
@@ -89,7 +96,12 @@ resource "aws_instance" "web" {
   vpc_security_group_ids = [aws_security_group.web.id]
   iam_instance_profile   = aws_iam_instance_profile.web.name
 
-  user_data                   = file("${path.module}/user_data.sh")
+  user_data = templatefile("${path.module}/user_data.sh.tftpl", {
+    app_repo_url = var.app_repo_url
+    app_git_ref  = var.app_git_ref
+    region       = var.region
+    project      = var.project
+  })
   user_data_replace_on_change = true
 
   # Require IMDSv2 (session tokens) for the instance metadata service.
@@ -107,6 +119,13 @@ resource "aws_instance" "web" {
   lifecycle {
     ignore_changes = [ami]
   }
+
+  # First boot connects to the database, so create it (and the role's access) first.
+  depends_on = [
+    aws_db_instance.main,
+    aws_ssm_parameter.db_password,
+    aws_iam_role_policy.web_read_params,
+  ]
 
   tags = { Name = "${var.project}-web" }
 }

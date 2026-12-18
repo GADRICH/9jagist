@@ -1,0 +1,26 @@
+#!/bin/bash
+# Runs once, as root, on the instance's first boot. Rendered by Terraform.
+# Installs the runtime, clones the app and hands over to deploy/deploy.sh.
+set -euxo pipefail
+
+dnf install -y nginx git python3.12 python3.12-pip
+
+id blog >/dev/null 2>&1 || useradd --system --home-dir /opt/9jagist --shell /sbin/nologin blog
+mkdir -p /opt/9jagist
+git clone --depth 1 --branch "${app_git_ref}" "${app_repo_url}" /opt/9jagist/src
+chmod 755 /opt/9jagist
+
+cat > /etc/9jagist.env <<ENV
+AWS_REGION=${region}
+AWS_DEFAULT_REGION=${region}
+PARAM_PREFIX=/${project}
+APP_GIT_REF=${app_git_ref}
+ENV
+
+# RDS can still be starting when the server boots: retry the first deploy.
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
+  bash /opt/9jagist/src/deploy/deploy.sh && exit 0
+  echo "Deploy attempt $attempt failed; retrying in 30s"
+  sleep 30
+done
+exit 1
