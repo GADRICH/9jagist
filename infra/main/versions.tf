@@ -9,7 +9,7 @@ terraform {
   }
 
   # Partial backend config: the bucket name lives in backend.hcl (git-ignored).
-  # Run: terraform init -backend-config=backend.hcl
+  # Run: terraform init "-backend-config=backend.hcl"  (quotes needed in PowerShell)
   backend "s3" {
     key          = "main/terraform.tfstate"
     encrypt      = true

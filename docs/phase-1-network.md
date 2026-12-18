@@ -26,7 +26,7 @@ cd infra\main
 bucket = "9jagist-tfstate-<account-id>"
 region = "eu-north-1"
 "@ | Set-Content backend.hcl -Encoding ascii   # use the state_bucket output from Phase 0
-terraform init -backend-config=backend.hcl
+terraform init "-backend-config=backend.hcl"   # quotes needed in PowerShell
 terraform plan    # expect 12 resources to add
 terraform apply
 terraform output

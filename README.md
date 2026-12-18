@@ -19,8 +19,8 @@ Visitor ──HTTPS──▶ EC2 (Flask app, public subnet)
 
 | Phase | What it builds | Status |
 | --- | --- | --- |
-| 0. Account safety | Root MFA, admin login, $10 budget alert, Terraform state bucket | Code ready ([guide](docs/phase-0-account-safety.md)) |
-| 1. Network | VPC, 2 public + 2 private subnets, internet gateway, route tables | Code ready ([guide](docs/phase-1-network.md)) |
+| 0. Account safety | Root MFA, admin login, $10 budget alert, Terraform state bucket | Done ([guide](docs/phase-0-account-safety.md)) |
+| 1. Network | VPC, 2 public + 2 private subnets, internet gateway, route tables | Done ([guide](docs/phase-1-network.md)) |
 | 2. Server | EC2, web security group, instance role, Session Manager | Not started |
 | 3. Database | RDS Postgres, DB security group, password in Parameter Store | Not started |
 | 4. Storage | Private S3 bucket, least-privilege policy, presigned URLs | Not started |

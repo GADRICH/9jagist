@@ -81,8 +81,10 @@ then fails, and Terraform marks the bucket as *tainted* (it would delete and
 recreate it on the next apply).
 
 1. Check DNS: `Resolve-DnsName <account-id>.s3-control.eu-north-1.amazonaws.com`.
-   If it fails, switch DNS (for example to 1.1.1.1 or 8.8.8.8), turn off any
-   VPN or DNS filter, or try another network.
+   If it fails, point Windows at public DNS servers: **Settings → Network &
+   internet → (your adapter) → DNS server assignment → Edit → Manual → IPv4**,
+   preferred `8.8.8.8`, alternate `1.1.1.1`. Then run `ipconfig /flushdns` and
+   check again. This error can come back on later applies until DNS is fixed.
 2. Keep the bucket instead of recreating it:
    ```powershell
    terraform untaint aws_s3_bucket.tfstate
