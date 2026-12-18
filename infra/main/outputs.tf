@@ -37,3 +37,8 @@ output "db_endpoint" {
   description = "Private DNS name of the database (only reachable from the web server)."
   value       = aws_db_instance.main.address
 }
+
+output "media_bucket" {
+  description = "Upload images with: aws s3 cp photo.jpg s3://<bucket>/images/photo.jpg"
+  value       = aws_s3_bucket.media.bucket
+}

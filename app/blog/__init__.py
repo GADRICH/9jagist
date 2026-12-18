@@ -1,14 +1,17 @@
-"""9jagist: a small Flask blog backed by PostgreSQL on RDS."""
+"""9jagist: a small Flask blog backed by PostgreSQL on RDS and S3."""
 
 from flask import Flask
 
 from . import cli, db, views
-from .config import load_database_conninfo
+from .config import load_settings
 
 
 def create_app() -> Flask:
     app = Flask(__name__)
-    app.config["DB_CONNINFO"] = load_database_conninfo()
+    settings = load_settings()
+    app.config["DB_CONNINFO"] = settings.db_conninfo
+    app.config["MEDIA_BUCKET"] = settings.media_bucket
+    app.config["AWS_REGION"] = settings.region
 
     db.init_app(app)
     cli.init_app(app)

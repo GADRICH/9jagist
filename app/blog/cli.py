@@ -5,13 +5,17 @@
     blog-cli create-post --title "My post" --file post.md
     cat post.md | blog-cli create-post --title "My post" --file -
     blog-cli delete-post my-post
+    blog-cli upload-image /tmp/photo.jpg
+    blog-cli list-images
 """
+
+from pathlib import Path
 
 import click
 import psycopg
 from flask import Flask
 
-from . import posts
+from . import media, posts
 from .db import init_schema
 
 WELCOME = """\
@@ -56,3 +60,22 @@ def init_app(app: Flask) -> None:
         if not posts.delete_post(slug):
             raise click.ClickException(f"No post with slug {slug!r}")
         click.echo(f"Deleted {slug}")
+
+    @app.cli.command("upload-image")
+    @click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+    def upload_image(path: Path) -> None:
+        """Upload an image to S3 and print the Markdown to use in a post."""
+        _require_bucket()
+        key = media.upload(path)
+        click.echo(f"![{path.stem}](/media/{key})")
+
+    @app.cli.command("list-images")
+    def list_images() -> None:
+        _require_bucket()
+        for key in media.list_keys():
+            click.echo(f"/media/{key}")
+
+
+def _require_bucket() -> None:
+    if not media.bucket():
+        raise click.ClickException("No media bucket configured (apply Phase 4 Terraform first)")
