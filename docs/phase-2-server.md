@@ -83,8 +83,9 @@ agent registers after boot.
 
 About $6/month for t4g.micro plus about $3.65/month for its public IPv4
 address, while running. New-account free plan credits cover this. To pause,
-stop the instance in the console (you still pay for the IPv4 address and disk
-only while it exists) or run `terraform destroy` when you are done for a while.
+stop the instance in the console (a stopped instance releases its public IP,
+so you pay only for its small disk, under $1/month), or run `terraform destroy`
+when you are done for a while.
 
 The public IP changes if you stop and start the instance. A fixed address and
 HTTPS come in Phase 5 with your domain.
