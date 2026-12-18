@@ -28,7 +28,7 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_web" {
 # --- Subnet group (must span at least two AZs) ------------------------------
 
 resource "aws_db_subnet_group" "main" {
-  name        = "${var.project}-db"
+  name        = "db-${var.project}"
   description = "Private subnets for the blog database"
   subnet_ids  = aws_subnet.private[*].id
 }
@@ -44,7 +44,8 @@ resource "random_password" "db" {
 # --- The database instance --------------------------------------------------
 
 resource "aws_db_instance" "main" {
-  identifier     = "${var.project}-db"
+  # RDS identifiers must start with a letter, and the project name starts with a digit.
+  identifier     = "db-${var.project}"
   engine         = "postgres"
   engine_version = var.db_engine_version
   instance_class = var.db_instance_class

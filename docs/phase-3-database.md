@@ -73,7 +73,7 @@ No Terraform needed for app changes. Phase 5 automates this with GitHub Actions.
 
 ## 4. Check your work
 
-- RDS → Databases → `9jagist-db` → **Connectivity**: *Publicly accessible: No*.
+- RDS → Databases → `db-9jagist` → **Connectivity**: *Publicly accessible: No*.
 - From a Session Manager shell: `curl -s localhost/healthz`.
 - Logs: `sudo journalctl -u blog -n 50` (app), `sudo tail /var/log/cloud-init-output.log` (first boot).
 - Try to break it: from your laptop, `Test-NetConnection <db_endpoint> -Port 5432`
@@ -105,7 +105,7 @@ bucket is locked down.
 ## Cost
 
 About $15/month for db.t4g.micro plus 20 GB of storage, while running. To
-pause between sessions: RDS → `9jagist-db` → **Actions** → **Stop temporarily**
+pause between sessions: RDS → `db-9jagist` → **Actions** → **Stop temporarily**
 (it restarts by itself after 7 days), or `terraform destroy` when done for a
 while (no final snapshot is kept: posts are lost).
 
