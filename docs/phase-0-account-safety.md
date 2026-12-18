@@ -71,6 +71,31 @@ on purpose. If you lose it, the resources keep working; you would just need to
 
 The bucket has `prevent_destroy` so a stray `terraform destroy` cannot delete it.
 
+## Troubleshooting
+
+### `no such host` for `<account-id>.s3-control.<region>.amazonaws.com`
+
+The AWS provider reads bucket tags through the S3 Control API, which has its own
+hostname. If your network's DNS cannot resolve it, `apply` creates the bucket but
+then fails, and Terraform marks the bucket as *tainted* (it would delete and
+recreate it on the next apply).
+
+1. Check DNS: `Resolve-DnsName <account-id>.s3-control.eu-north-1.amazonaws.com`.
+   If it fails, switch DNS (for example to 1.1.1.1 or 8.8.8.8), turn off any
+   VPN or DNS filter, or try another network.
+2. Keep the bucket instead of recreating it:
+   ```powershell
+   terraform untaint aws_s3_bucket.tfstate
+   ```
+3. If a resource exists in AWS but is missing from state ("already exists"
+   errors), import it, then plan again:
+   ```powershell
+   terraform import aws_budgets_budget.monthly <account-id>:9jagist-monthly
+   terraform import aws_s3_bucket.tfstate 9jagist-tfstate-<account-id>
+   terraform plan    # should show nothing to destroy
+   terraform apply
+   ```
+
 ## Blog post idea
 
 "Locking down a brand-new AWS account": root vs admin, MFA, why the budget
