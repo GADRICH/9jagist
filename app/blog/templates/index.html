@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  {% for post in posts %}
+    <article class="summary">
+      <h2><a href="{{ url_for('blog.show', slug=post.slug) }}">{{ post.title }}</a></h2>
+      <time datetime="{{ post.created_at.isoformat() }}">{{ post.created_at.strftime('%d %B %Y') }}</time>
+    </article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+gunicorn>=22
+psycopg[binary]>=3.2,<4
+Markdown>=3.6,<4
+boto3>=1.34

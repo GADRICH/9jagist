@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · 9jagist{% endblock %}
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <time datetime="{{ post.created_at.isoformat() }}">{{ post.created_at.strftime('%d %B %Y') }}</time>
+    <div class="body">{{ body }}</div>
+  </article>
+  <p><a href="{{ url_for('blog.index') }}">← All posts</a></p>
+{% endblock %}
