@@ -27,3 +27,9 @@ variable "private_subnet_cidrs" {
   type        = list(string)
   default     = ["10.0.11.0/24", "10.0.12.0/24"]
 }
+
+variable "instance_type" {
+  description = "EC2 size for the web server. Graviton (t4g) is cheapest; t3.micro also works."
+  type        = string
+  default     = "t4g.micro"
+}

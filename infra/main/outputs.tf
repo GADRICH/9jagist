@@ -13,3 +13,22 @@ output "private_subnet_ids" {
 output "availability_zones" {
   value = local.azs
 }
+
+output "web_instance_id" {
+  description = "Use with: aws ssm start-session --target <id>"
+  value       = aws_instance.web.id
+}
+
+output "web_public_ip" {
+  description = "Changes if the instance is stopped and started."
+  value       = aws_instance.web.public_ip
+}
+
+output "web_url" {
+  value = "http://${aws_instance.web.public_dns}"
+}
+
+output "web_security_group_id" {
+  description = "Phase 3 allows this group into the database."
+  value       = aws_security_group.web.id
+}
