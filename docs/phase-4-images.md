@@ -66,6 +66,16 @@ Then use it in a post's Markdown:
 **Or from the server**: `blog-cli upload-image /tmp/photo.jpg` uploads a file
 and prints the Markdown line to paste. `blog-cli list-images` lists them all.
 
+**Or in the console**: S3 → the bucket → **Create folder** `images` → open it →
+**Upload**. The link is `/media/images/<file name>`, case-sensitive.
+
+If `aws s3 cp` fails with `AWS_IO_DNS_INVALID_NAME`, the CLI's fast upload
+engine can't resolve the bucket's hostname. Run `ipconfig /flushdns`, check that
+Windows DNS is set to 8.8.8.8 / 1.1.1.1 (see Phase 0 troubleshooting), or switch
+the CLI to its classic engine:
+`aws configure set s3.preferred_transfer_client classic --profile richie-admin`.
+If `aws s3 cp` says the SSO token expired, run `aws sso login --profile richie-admin`.
+
 ## 4. Check your work
 
 - S3 → `9jagist-media-…` → **Permissions**: *Block all public access: On*.
