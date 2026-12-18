@@ -1,6 +1,6 @@
-from flask import Blueprint, abort, render_template
+from flask import Blueprint, abort, redirect, render_template
 
-from . import posts
+from . import media, posts
 from .db import get_db
 
 bp = Blueprint("blog", __name__)
@@ -17,6 +17,16 @@ def show(slug: str):
     if post is None:
         abort(404)
     return render_template("post.html", post=post, body=posts.render(post["body_md"]))
+
+
+@bp.get("/media/<path:key>")
+def media_file(key: str):
+    if not media.bucket() or not media.is_valid_key(key):
+        abort(404)
+    resp = redirect(media.presigned_url(key), code=302)
+    # Let browsers reuse the signed link for a while, but not past its expiry.
+    resp.headers["Cache-Control"] = "private, max-age=600"
+    return resp
 
 
 @bp.get("/healthz")

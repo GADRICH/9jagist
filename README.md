@@ -22,8 +22,8 @@ Visitor ──HTTPS──▶ EC2 (Flask app, public subnet)
 | 0. Account safety | Root MFA, admin login, $10 budget alert, Terraform state bucket | Done ([guide](docs/phase-0-account-safety.md)) |
 | 1. Network | VPC, 2 public + 2 private subnets, internet gateway, route tables | Done ([guide](docs/phase-1-network.md)) |
 | 2. Server | EC2, web security group, instance role, Session Manager | Done ([guide](docs/phase-2-server.md)) |
-| 3. Database | RDS Postgres, DB security group, password in Parameter Store, Flask app | In review ([guide](docs/phase-3-database.md)) |
-| 4. Storage | Private S3 bucket, least-privilege policy, presigned URLs | Not started |
+| 3. Database | RDS Postgres, DB security group, password in Parameter Store, Flask app | Done ([guide](docs/phase-3-database.md)) |
+| 4. Storage | Private S3 bucket, least-privilege policy, presigned URLs | In review ([guide](docs/phase-4-images.md)) |
 | 5. Ops and polish | CloudWatch, HTTPS, GitHub Actions deploys, teardown | Not started |
 
 ## Repository layout
@@ -44,6 +44,7 @@ cd app
 python -m venv .venv && . .venv/bin/activate    # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 export DATABASE_URL="postgresql://user:pass@localhost:5432/blog"
+export MEDIA_BUCKET=my-test-bucket AWS_REGION=eu-north-1   # optional, for images
 flask --app wsgi init-db
 flask --app wsgi run
 ```
